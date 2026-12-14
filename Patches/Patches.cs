@@ -51,8 +51,14 @@ namespace TLCArchipelago_Client
         static void Postfix(InteractiveElementLogic_TimelineLauncher __instance, ETriggerLogicType _triggerType)
         {
             var key = LocationTracker.BuildKey(__instance.m_Owner);
-            LocationTracker.PendingLocationKey = key;
             Plugin.BepinLogger.LogInfo($"TIMELINE TRIGGERED: location='{key}'");
+        
+            if (key != null && key.StartsWith("TRG_CIN_CRO_CRO_Outro_Vahram_03@"))
+            {
+                Plugin.ArchipelagoClient.ReportGoal();   // to be added, see Edit 2
+                return;   // not a location, so don't leave it as the pending location
+            }
+            LocationTracker.PendingLocationKey = key;
         }
     }
 
@@ -135,7 +141,7 @@ namespace TLCArchipelago_Client
 
     // These four patches only exist to give ItemDelivery extra chances to run. PlayerTick_Patch below
     // already ticks every frame, so they are candidates for removal. Re-test the Dash delivery and
-    // "send an item while paused" if you take them out.
+    // "send an item while paused" if removed.
     // Note ActiveGameFlowState_Patch is a postfix on a getter that ItemDelivery.IsSafe() also calls.
     [HarmonyPatch(typeof(GameFlow), "get_ActiveGameFlowState")]
     public class ActiveGameFlowState_Patch

@@ -24,12 +24,14 @@ namespace TLCArchipelago_Client
         // AP item ID -> what to give. IDs must match items.py.
         private static readonly Dictionary<long, GrantInfo> map = new Dictionary<long, GrantInfo>
         {
-            { 1, new GrantInfo { Item = EItemType.HealingPotion, Amount = 1 } },
-            { 2, new GrantInfo { Item = EItemType.KeyItem_ThomyrisScarf, Amount = 1 } },                 // Lore Scarf
-            { 3, new GrantInfo { Item = EItemType.QuestItem_CannonBall, Amount = 1 } }, // Cannonball
-            { 4, new GrantInfo { Ability = EPlayerUnlockableAbility.AirDash, Amount = 1 } }, // Dash Ability
-            { 5, new GrantInfo { Item = EItemType.Crystal, Amount = 1 } },   // filler; not in the current item pool
-            { 6, new GrantInfo { Ability = EPlayerUnlockableAbility.Bow, Amount = 1} }, // Bow Ability
+            //{ 1, new GrantInfo { Item = EItemType.HealingPotion, Amount = 1 } },
+            //{ 2, new GrantInfo { Item = EItemType.KeyItem_ThomyrisScarf, Amount = 1 } },                 // Lore Scarf
+            //{ 3, new GrantInfo { Item = EItemType.QuestItem_CannonBall, Amount = 1 } }, // Cannonball
+            //{ 4, new GrantInfo { Ability = EPlayerUnlockableAbility.AirDash, Amount = 1 } }, // Dash Ability
+            //{ 5, new GrantInfo { Item = EItemType.Crystal, Amount = 1 } },   // filler; not in the current item pool
+            //{ 6, new GrantInfo { Ability = EPlayerUnlockableAbility.Bow, Amount = 1} }, // Bow Ability
+            {14, new GrantInfo { Item = EItemType.QuestItem_KingsKey, Amount = 1 } },   // Key of Kings
+            {15, new GrantInfo { Item = EItemType.HaomaFragment, Amount = 4 }},
 
         };
             /* Commented out items from the shop. Will be re-added in the future, kept for reference.

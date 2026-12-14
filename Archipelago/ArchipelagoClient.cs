@@ -127,6 +127,7 @@ public class ArchipelagoClient
             }
             // Re-send every stored check on each connect, so checks made while offline aren't lost.
             session.Locations.CompleteLocationChecksAsync(SnapshotChecks());
+            TrySendGoal();
             outText = $"Successfully connected to {ServerData.Uri} as {ServerData.SlotName}!";
             SendMessage("Hello from the lost crown!");
 
@@ -237,6 +238,26 @@ public class ArchipelagoClient
                 s.Locations.CompleteLocationChecksAsync(locationId);
         }
         catch (Exception e) { Plugin.BepinLogger.LogError(e); }
+    }
+
+    public void ReportGoal()
+    {
+        ServerData.GoalAchieved = true;
+        TrySendGoal();
+    }
+
+    public void TrySendGoal()
+    {
+        if (!ServerData.GoalAchieved) return;
+        try
+        {
+            var s = session;
+            if(Authenticated && s != null)
+            {
+                s.SetGoalAchieved();
+            }
+        }
+        catch(Exception e) { Plugin.BepinLogger.LogError(e); }
     }
 
     // Copy of the checked locations taken under the lock, safe to use from any thread.

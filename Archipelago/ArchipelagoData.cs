@@ -11,6 +11,8 @@ public class ArchipelagoData
     public string Password;
     public int Index;
 
+    public bool GoalAchieved;
+
     public List<long> CheckedLocations;
 
     /// <summary>

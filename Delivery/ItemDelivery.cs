@@ -63,6 +63,7 @@ namespace TLCArchipelago_Client
         {
             PopupIcon.Update();   // must run every frame, before the early returns below
             PendingCheck.Update(currentPlayer);
+            DoorOpener.Tick();
             if (pendingCount == 0) return;
             float now = UnityEngine.Time.unscaledTime;   // unscaled so delivery still ticks while paused
             if (now < nextCheck) return;
